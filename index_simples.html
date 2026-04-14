@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Pitágoras</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
+        h2 { color: #333; font-size: 1.2rem; }
+        input { width: 100%; padding: 8px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .result { margin-top: 15px; font-weight: bold; color: #2c3e50; padding: 10px; background: #ecf0f1; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Teorema de Pitágoras</h2>
+    <p>Insira os valores dos catetos:</p>
+    
+    <label for="catetoA">Cateto $a$:</label>
+    <input type="number" id="catetoA" placeholder="Ex: 3" oninput="calcular()">
+
+    <label for="catetoB">Cateto $b$:</label>
+    <input type="number" id="catetoB" placeholder="Ex: 4" oninput="calcular()">
+
+    <div class="result" id="resultado">
+        Hipotenusa $c$: ---
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const a = parseFloat(document.getElementById('catetoA').value);
+        const b = parseFloat(document.getElementById('catetoB').value);
+        const display = document.getElementById('resultado');
+
+        if (a > 0 && b > 0) {
+            // Cálculo: c = raiz quadrada de (a² + b²)
+            const c = Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2));
+            display.innerText = `Hipotenusa c: ${c.toFixed(2)}`;
+        } else {
+            display.innerText = "Hipotenusa c: ---";
+        }
+    }
+</script>
+
+</body>
+</html>
+
